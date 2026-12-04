@@ -6,6 +6,7 @@ authors:
   - family-names: "Takeyama"
     given-names: "Keito"
 version: "1.0.0"
+doi: "10.5281/zenodo.24805221"
 date-released: "2026-12-04"
 license: "MIT"
 repository-code: "https://github.com/sntntHb/graceful-line-graph-lean4"

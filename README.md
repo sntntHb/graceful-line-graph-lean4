@@ -1,6 +1,11 @@
 # Minimal Connected Counterexample to the Graceful Line-Graph Converse (FORM-21600 / arXiv:2602.05059 Problem 2) in Pure Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24805221.svg)](https://doi.org/10.5281/zenodo.24805221)
+
 Machine-checked negative resolution in **pure Lean 4 (`v4.36.0`) core** (zero external imports, complete kernel-verified proofs with no placeholders or compiled-evaluation shortcuts, standard axioms only) of **Open Problem 2** from A. Kulkarni, M. Chakraborty, and J. Bagga, *Evaluating Large Language Models on Solved and Unsolved Problems in Graph Theory: Implications for Computing Education* ([arXiv:2602.05059](https://arxiv.org/abs/2602.05059), Section 2.1; Unsolved Science `FORM-21600`).
+
+- **Version DOI (`v1.0.0`):** [10.5281/zenodo.24805221](https://doi.org/10.5281/zenodo.24805221)
+- **Concept DOI (all versions):** [10.5281/zenodo.24805220](https://doi.org/10.5281/zenodo.24805220)
 
 ## Problem Statement
 
