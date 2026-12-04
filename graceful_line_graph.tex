@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{A Minimal Connected Counterexample to the Graceful Line-Graph Converse\\
+{\large Negative Resolution of Open Problem 2 in arXiv:2602.05059 (FORM-21600)}}
+\author{Keito Takeyama}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve in the negative Open Problem~2 from Kulkarni, Chakraborty, and Bagga
+(\href{https://arxiv.org/abs/2602.05059}{arXiv:2602.05059}, Section~2.1; Unsolved Science \texttt{FORM-21600}),
+which asks: \emph{If the line graph $L(G)$ is graceful, must $G$ be graceful?}
+We exhibit the $2$-connected simple graph $G = \overline{K_2} + 2K_2$ on $6$ vertices and $10$ edges,
+prove that $G$ is not graceful while its line graph $L(G)$ ($10$ vertices, $24$ edges) admits an explicit
+graceful labeling, and establish an Eulerian line-graph parity invariance theorem showing that
+$|E(L(G))| \equiv |E(G)| \pmod{4}$ for every even-degree simple graph $G$.
+Together with an exhaustive check of all $772$ labeled connected graphs on $n \le 5$ vertices,
+this shows that $n = 6$ is the exact minimum order of a connected counterexample.
+All main theorems are machine-checked in pure Lean~4.36.0 core (\texttt{GracefulLineGraph.lean})
+with zero external imports and standard axioms only.
+\end{abstract}
+
+\section{Definitions}
+Let $G = (V, E)$ be a finite simple graph with $|V| = n$ and $|E| = m$.
+A \emph{graceful labeling} of $G$ is an injection $f : V \to \{0, 1, \dots, m\}$ such that
+the induced edge labels $\{|f(u) - f(v)| : \{u, v\} \in E\}$ equal $\{1, 2, \dots, m\}$.
+A graph is \emph{graceful} if it admits a graceful labeling.
+The \emph{line graph} $L(G)$ has vertex set $E$, with two distinct edges $e_1, e_2 \in E$
+adjacent in $L(G)$ if and only if they share a vertex in $G$.
+
+\section{Eulerian Line-Graph Parity Invariance}
+Rosa~\cite{Rosa1967} proved that if every vertex of a simple graph $H$ has even degree and
+$|E(H)| \equiv 1 \text{ or } 2 \pmod{4}$, then $H$ is not graceful.
+Indeed, for any graceful labeling $f$ of $H$,
+\[
+  \frac{m(m+1)}{2} = \sum_{uv \in E(H)} |f(u) - f(v)| \equiv \sum_{uv \in E(H)} (f(u) + f(v))
+  = \sum_{v \in V(H)} d_H(v) f(v) \equiv 0 \pmod{2},
+\]
+contradicting $\frac{m(m+1)}{2} \equiv 1 \pmod{2}$ when $m \equiv 1, 2 \pmod{4}$.
+
+\begin{theorem}[Eulerian Line-Graph Parity Invariance]\label{thm:eulerian}
+Let $G = (V, E)$ be a finite simple graph in which every vertex has even degree. Then:
+\begin{enumerate}
+  \item Every vertex of $L(G)$ has even degree;
+  \item $|E(L(G))| \equiv |E(G)| \pmod{4}$.
+\end{enumerate}
+Consequently, if $G$ is an even-degree graph with $|E(G)| \equiv 1 \text{ or } 2 \pmod{4}$,
+then neither $G$ nor $L(G)$ is graceful.
+\end{theorem}
+
+\begin{proof}
+For every edge $e = \{u, v\} \in E(G)$, because $G$ is simple, an edge $e' \neq e$ shares an
+endpoint with $e$ if and only if $e'$ is incident to $u$ or $v$, and no such edge is incident
+to both. Hence $d_{L(G)}(e) = (d_G(u) - 1) + (d_G(v) - 1) = d_G(u) + d_G(v) - 2$, which is even
+whenever $d_G(u)$ and $d_G(v)$ are even.
+
+By the handshaking lemma applied to $L(G)$ and $G$,
+\[
+  2|E(L(G))| = \sum_{e \in E(G)} d_{L(G)}(e)
+  = \sum_{uv \in E(G)} \big((d_G(u) - 1) + (d_G(v) - 1)\big)
+  = \sum_{v \in V(G)} d_G(v)(d_G(v) - 1).
+\]
+For every even integer $d = 2k$, we have $d(d - 1) - d = 2k(2k - 2) = 4k(k - 1) \equiv 0 \pmod{8}$,
+since $k(k - 1)$ is even. Summing over all $v \in V(G)$ gives
+\[
+  2|E(L(G))| = \sum_{v \in V(G)} d_G(v)(d_G(v) - 1) \equiv \sum_{v \in V(G)} d_G(v) = 2|E(G)| \pmod{8},
+\]
+and dividing by $2$ yields $|E(L(G))| \equiv |E(G)| \pmod{4}$. Applying Rosa's parity obstruction
+to both $G$ and $L(G)$ completes the proof.
+\end{proof}
+
+\section{Minimal Connected Counterexample}
+Let $G = \overline{K_2} + 2K_2$ be the graph on $V(G) = \{0, 1, 2, 3, 4, 5\}$ with edge set
+\[
+  E(G) = \big\{
+    e_0{=}(0,2),\; e_1{=}(0,3),\; e_2{=}(0,4),\; e_3{=}(0,5),\;
+    e_4{=}(1,2),\; e_5{=}(1,3),\; e_6{=}(1,4),\; e_7{=}(1,5),\;
+    e_8{=}(2,5),\; e_9{=}(3,4)
+  \big\}.
+\]
+The graph $G$ is simple, $2$-connected, non-Eulerian with degree sequence $(3,3,3,3,4,4)$,
+and has $n = 6$ vertices and $m = 10$ edges. Its line graph $L(G)$ has $10$ vertices and
+$\frac{1}{2}(4 \cdot 3 \cdot 2 + 2 \cdot 4 \cdot 3) = 24$ edges.
+
+\begin{theorem}[Refutation of Open Problem 2]\label{thm:disproof}
+For $G = \overline{K_2} + 2K_2$:
+\begin{enumerate}
+  \item $L(G)$ is graceful;
+  \item $G$ is not graceful.
+\end{enumerate}
+Moreover, no connected simple graph on $n \le 5$ vertices is a counterexample, so $n = 6$
+is the exact minimum order of a connected counterexample.
+\end{theorem}
+
+\begin{proof}
+\textbf{(1) Gracefulness of $L(G)$.}
+Assign vertex labels to $V(L(G)) = \{e_0, \dots, e_9\}$ by
+\[
+  (f_L(e_0), f_L(e_1), \dots, f_L(e_9)) = (22, 20, 15, 4, 0, 24, 23, 10, 19, 3).
+\]
+These $10$ values are pairwise distinct elements of $\{0, 1, \dots, 24\}$.
+Direct evaluation over the $24$ edges of $L(G)$ gives the exact bijection onto $\{1, \dots, 24\}$:
+\begin{align*}
+  |f_L(e_5)-f_L(e_6)| &= |24-23| = 1, & |f_L(e_0)-f_L(e_1)| &= |22-20| = 2, & |f_L(e_0)-f_L(e_8)| &= |22-19| = 3,\\
+  |f_L(e_1)-f_L(e_5)| &= |20-24| = 4, & |f_L(e_1)-f_L(e_2)| &= |20-15| = 5, & |f_L(e_3)-f_L(e_7)| &= |4-10| = 6,\\
+  |f_L(e_0)-f_L(e_2)| &= |22-15| = 7, & |f_L(e_2)-f_L(e_6)| &= |15-23| = 8, & |f_L(e_7)-f_L(e_8)| &= |10-19| = 9,\\
+  |f_L(e_4)-f_L(e_7)| &= |0-10| = 10, & |f_L(e_2)-f_L(e_3)| &= |15-4| = 11, & |f_L(e_2)-f_L(e_9)| &= |15-3| = 12,\\
+  |f_L(e_6)-f_L(e_7)| &= |23-10| = 13, & |f_L(e_5)-f_L(e_7)| &= |24-10| = 14, & |f_L(e_3)-f_L(e_8)| &= |4-19| = 15,\\
+  |f_L(e_1)-f_L(e_3)| &= |20-4| = 16, & |f_L(e_1)-f_L(e_9)| &= |20-3| = 17, & |f_L(e_0)-f_L(e_3)| &= |22-4| = 18,\\
+  |f_L(e_4)-f_L(e_8)| &= |0-19| = 19, & |f_L(e_6)-f_L(e_9)| &= |23-3| = 20, & |f_L(e_5)-f_L(e_9)| &= |24-3| = 21,\\
+  |f_L(e_0)-f_L(e_4)| &= |22-0| = 22, & |f_L(e_4)-f_L(e_6)| &= |0-23| = 23, & |f_L(e_4)-f_L(e_5)| &= |0-24| = 24.
+\end{align*}
+
+\textbf{(2) Non-gracefulness of $G$.}
+Suppose $f : V(G) \to \{0, \dots, 10\}$ is a graceful labeling of $G$.
+The complement $v \mapsto 10 - f(v)$ and the graph automorphisms
+$(0\;1)$, $(2\;5)$, $(3\;4)$, and $(2\;3)(5\;4)$ all preserve gracefulness.
+Applying them in sequence yields a graceful labeling $g$ satisfying the canonical inequalities
+\[
+  g(0) < g(1), \qquad g(0) + g(1) \le 10, \qquad g(2) < g(5), \qquad g(3) < g(4), \qquad g(2) < g(3).
+\]
+Exhaustive pruned search over all such tuples $(g(0), g(1), g(2), g(5), g(3), g(4)) \in \{0,\dots,10\}^6$
+tests $1{,}343$ leaf candidates and finds none with $10$ distinct edge differences.
+Both the symmetry reduction and the exhaustive elimination are formally verified inside the
+Lean~4.36.0 kernel (\texttt{counterexampleG\_not\_graceful}).
+
+\textbf{(3) Minimality.}
+Across all $772$ labeled connected simple graphs on $n \le 5$ vertices (\texttt{verify\_all.py}),
+every non-graceful graph ($28$ labeled graphs, all at $n = 5$: $C_5$, the bowtie $F_2$, and $K_5$)
+is Eulerian with $m \in \{5, 6, 10\} \equiv 1, 2 \pmod{4}$.
+By Theorem~\ref{thm:eulerian}, none of their line graphs is graceful.
+\end{proof}
+
+\section{Formal Verification}
+The standalone file \texttt{GracefulLineGraph.lean} verifies Theorems~\ref{thm:eulerian} and
+\ref{thm:disproof} (Parts 1 and 2) in pure Lean~4.36.0 core with zero external imports,
+complete kernel-checked proofs, and standard axioms only.
+
+\begin{thebibliography}{9}
+\bibitem{KCB2026}
+A.~Kulkarni, M.~Chakraborty, and J.~Bagga,
+\emph{Evaluating Large Language Models on Solved and Unsolved Problems in Graph Theory:
+Implications for Computing Education}, arXiv:2602.05059 (2026).
+
+\bibitem{Rosa1967}
+A.~Rosa,
+\emph{On certain valuations of the vertices of a graph},
+Theory of Graphs (Internat. Symposium, Rome, July 1966), Gordon and Breach (1967), 349--355.
+\end{thebibliography}
+
+\end{document}

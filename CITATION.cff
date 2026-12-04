@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Minimal Connected Counterexample to the Graceful Line-Graph Converse (FORM-21600 / arXiv:2602.05059 Problem 2) in Pure Lean 4"
+message: "If you use this formalization, please cite it using these metadata."
+type: software
+authors:
+  - family-names: "Takeyama"
+    given-names: "Keito"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: "MIT"
+repository-code: "https://github.com/sntntHb/graceful-line-graph-lean4"
+keywords:
+  - "lean4"
+  - "graph-theory"
+  - "graceful-labeling"
+  - "line-graph"
+  - "rosa-parity"
+  - "formal-verification"
+  - "FORM-21600"

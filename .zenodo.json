@@ -1,0 +1,27 @@
+{
+  "title": "Minimal Connected Counterexample to the Graceful Line-Graph Converse (FORM-21600 / arXiv:2602.05059 Problem 2) in Pure Lean 4",
+  "upload_type": "software",
+  "description": "Negative resolution of Open Problem 2 ('If L(G) is graceful, is G graceful?') from Kulkarni, Chakraborty, and Bagga (arXiv:2602.05059 / Unsolved Science FORM-21600). Constructs the minimal 2-connected 6-vertex, 10-edge counterexample G = K2^c + 2K2 whose line graph L(G) (10 vertices, 24 edges) is graceful while G is not graceful, proves Rosa's parity obstruction and the general Eulerian line-graph parity invariance |E(L(G))| === |E(G)| (mod 4), and verifies minimality at n = 6, machine-checked in pure Lean 4.36.0 core with zero external imports and standard axioms only.",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "lean4",
+    "graph-theory",
+    "graceful-labeling",
+    "line-graph",
+    "rosa-parity",
+    "formal-verification",
+    "FORM-21600"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2602.05059",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ]
+}
